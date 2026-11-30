@@ -1,0 +1,40 @@
+:root {
+  color-scheme: dark;
+  --bg: #0e0e0f; --card: #171719; --line: #2a2a2e; --text: #ececee;
+  --muted: #8d8d94; --accent: #2f6bff; --ok: #2fbf71; --bad: #e5484d;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; width: 340px; padding: 12px; background: var(--bg); color: var(--text);
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+}
+header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+h1 { font-size: 14px; font-weight: 600; margin: 0; flex: 1; }
+.pill { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: var(--line); color: var(--muted); }
+.pill.ok { background: rgba(47,191,113,.15); color: var(--ok); }
+.pill.bad { background: rgba(229,72,77,.15); color: var(--bad); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin-bottom: 10px; }
+.card p { margin: 0 0 8px; }
+.code { font: 600 20px/1.2 ui-monospace, Menlo, monospace; letter-spacing: 2px; text-align: center; padding: 6px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.switch { padding: 4px 0 8px; cursor: pointer; }
+.field { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 8px; margin: 6px 0; }
+.field span { color: var(--muted); }
+input[type=text], input[type=number] {
+  width: 100%; background: #0b0b0c; border: 1px solid var(--line); color: var(--text);
+  border-radius: 8px; padding: 6px 8px; font: inherit;
+}
+input[type=text]:focus, input[type=number]:focus { outline: none; border-color: var(--accent); }
+input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
+button {
+  background: #232327; color: var(--text); border: 1px solid var(--line); border-radius: 8px;
+  padding: 7px 10px; font: inherit; cursor: pointer;
+}
+button:hover { border-color: #3a3a40; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+button.wide { width: 100%; }
+.buttons { margin-top: 8px; }
+.buttons button { flex: 1; }
+details summary { cursor: pointer; color: var(--muted); margin-top: 6px; }
+.hint { color: var(--muted); font-size: 12px; margin: 8px 0 0 !important; }
+.hint.bad { color: var(--bad); }

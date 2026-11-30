@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Motrix Linker",
+  "version": "1.0.0",
+  "description": "Send any browser download to Motrix with its User-Agent, Referer, Cookie and Authorization, so protected downloads work.",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Motrix Linker",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "downloads",
+    "cookies",
+    "storage",
+    "contextMenus",
+    "webRequest",
+    "notifications",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "commands": {
+    "pick-download": {
+      "suggested_key": { "default": "Alt+Shift+M" },
+      "description": "Pick a download button on this page"
+    }
+  }
+}

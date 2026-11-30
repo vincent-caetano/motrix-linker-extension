@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <img src="../icons/icon32.png" alt="" width="20" height="20" />
+    <h1>Motrix Linker</h1>
+    <span id="status" class="pill">…</span>
+  </header>
+
+  <section id="pairBox" class="card" hidden>
+    <p id="pairText">Not paired with Motrix yet.</p>
+    <p id="pairCode" class="code" hidden></p>
+    <button id="pairBtn" class="primary">Pair with Motrix</button>
+  </section>
+
+  <section class="card">
+    <label class="row switch">
+      <span>Send all downloads to Motrix</span>
+      <input type="checkbox" id="intercept" />
+    </label>
+    <button id="pickBtn" class="primary wide">Pick a download button on this page</button>
+    <p class="hint">Or Alt+click any link, or right-click a link → Send link to Motrix. Shortcut for picking: Alt+Shift+M.</p>
+  </section>
+
+  <section class="card">
+    <label class="field">
+      <span>Save to</span>
+      <input id="saveDir" type="text" placeholder="/Users/you/Downloads/motrix" spellcheck="false" />
+    </label>
+    <details>
+      <summary>Advanced</summary>
+      <label class="field"><span>Connections</span><input id="connections" type="number" min="1" max="128" placeholder="Motrix default" /></label>
+      <label class="field"><span>Proxy</span><input id="proxy" type="text" placeholder="[http://][USER:PASSWORD@]HOST[:PORT]" spellcheck="false" /></label>
+      <label class="field"><span>Bridge port</span><input id="port" type="number" placeholder="Auto (16802–16806)" /></label>
+      <label class="field"><span>Skip types</span><input id="skipExtensions" type="text" placeholder="pdf, png" spellcheck="false" /></label>
+      <label class="field"><span>Skip under (MB)</span><input id="minSizeMB" type="number" min="0" step="0.1" placeholder="0" /></label>
+      <label class="row switch"><span>Keep the browser's filename</span><input type="checkbox" id="sendFilename" /></label>
+      <label class="row switch"><span>Alt+click sends links</span><input type="checkbox" id="altClick" /></label>
+      <div class="row buttons">
+        <button id="testBtn">Test connection</button>
+        <button id="unpairBtn">Forget pairing</button>
+      </div>
+    </details>
+    <p id="msg" class="hint"></p>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
